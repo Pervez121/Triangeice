@@ -15,7 +15,7 @@ export default function Hero({
   title,
   subtitle,
   primaryHref = "/volunteer",
-  secondaryHref = "/donate",
+  secondaryHref = "/contact",
 }: HeroProps) {
   return (
     <section className="relative overflow-hidden bg-slate-950 text-white">
@@ -51,7 +51,7 @@ export default function Hero({
               Join Our Mission
             </Button>
             <Button href={secondaryHref} variant="secondary" className="border-white/40 bg-white/10 text-white hover:bg-white/20">
-              Support Us
+              Contact Us
             </Button>
           </div>
         </motion.div>

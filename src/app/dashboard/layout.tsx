@@ -1,3 +1,6 @@
+import { cookies } from "next/headers";
+import { prisma } from "@/src/lib/prisma";
+import { SESSION_COOKIE } from "@/src/lib/session";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { requireDashboardAccess } from "@/src/lib/session";
@@ -5,9 +8,11 @@ import { requireDashboardAccess } from "@/src/lib/session";
 async function handleLogout() {
   "use server";
 
-  await fetch(`${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/api/auth/logout`, {
-    method: "POST",
-  });
+  const jar = await cookies();
+  const token = jar.get(SESSION_COOKIE)?.value;
+  if (token) await prisma.session.deleteMany({ where: { token } });
+  jar.delete(SESSION_COOKIE);
+  redirect("/login");
 }
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {

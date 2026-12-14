@@ -17,7 +17,7 @@ export default function AnimatedCounter({ value, label, suffix = "" }: AnimatedC
   useEffect(() => {
     if (!isInView) return;
 
-    let start = 0;
+    const start = 0;
     const duration = 1400;
     const startTime = performance.now();
 

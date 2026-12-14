@@ -23,7 +23,6 @@ export default function Footer() {
             <h3 className="font-semibold text-white">Take Action</h3>
             <ul className="mt-3 space-y-2">
               <li><Link href="/volunteer" className="hover:text-sky-400">Volunteer</Link></li>
-              <li><Link href="/donate" className="hover:text-sky-400">Donate</Link></li>
               <li><Link href="/research" className="hover:text-sky-400">Research</Link></li>
             </ul>
           </div>

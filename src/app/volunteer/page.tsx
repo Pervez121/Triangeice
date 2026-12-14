@@ -1,7 +1,7 @@
 import Navbar from "@/src/components/Navbar";
 import Footer from "@/src/components/Footer";
 import SectionTitle from "@/src/components/SectionTitle";
-import Button from "@/src/components/Button";
+import SubmissionForm from "@/src/components/SubmissionForm";
 
 export default function VolunteerPage() {
   return (
@@ -18,9 +18,7 @@ export default function VolunteerPage() {
             <p className="text-lg leading-8 text-slate-600">
               Volunteers can help with outreach, community events, education campaigns, and digital storytelling. We welcome people who care about climate action and want to contribute meaningfully.
             </p>
-            <div className="mt-8">
-              <Button href="/contact" variant="primary">Get Involved</Button>
-            </div>
+            <div className="mt-8"><SubmissionForm volunteer /></div>
           </div>
         </section>
       </main>

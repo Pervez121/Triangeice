@@ -63,14 +63,14 @@ export default function AboutPage() {
           <div className="rounded-md bg-sky-950 p-10 text-white">
             <h2 className="text-3xl font-semibold">Join the mission</h2>
             <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-200">
-              Whether you volunteer, donate, or share our message, you help build a stronger movement around mountain ecosystems and glacier protection.
+              Whether you volunteer or share our message, you help build a stronger movement around mountain ecosystems and glacier protection.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Button href="/volunteer" variant="primary" className="bg-white text-sky-900 hover:bg-sky-100">
                 Volunteer
               </Button>
-              <Button href="/donate" variant="secondary" className="border-white/40 bg-white/10 text-white hover:bg-white/20">
-                Donate
+              <Button href="/contact" variant="secondary" className="border-white/40 bg-white/10 text-white hover:bg-white/20">
+Contact Us
               </Button>
             </div>
           </div>

@@ -1,7 +1,7 @@
 import Navbar from "@/src/components/Navbar";
 import Footer from "@/src/components/Footer";
 import SectionTitle from "@/src/components/SectionTitle";
-import Button from "@/src/components/Button";
+import SubmissionForm from "@/src/components/SubmissionForm";
 
 export default function ContactPage() {
   return (
@@ -14,27 +14,7 @@ export default function ContactPage() {
             title="Let’s connect"
             description="We welcome inquiries from volunteers, partners, supporters, and communities who want to collaborate."
           />
-          <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_0.8fr]">
-            <div className="rounded-md border border-slate-200 bg-white p-8">
-              <h2 className="text-2xl font-semibold text-slate-900">Get in touch</h2>
-              <p className="mt-4 text-lg leading-8 text-slate-600">
-                Reach out to learn more about our work, share ideas, or explore opportunities to support the mission.
-              </p>
-            </div>
-            <div className="rounded-md border border-slate-200 bg-slate-900 p-8 text-white">
-              <h2 className="text-2xl font-semibold">Contact details</h2>
-              <ul className="mt-6 space-y-3 text-slate-300">
-                <li>Email: hello@triangeice.org</li>
-                <li>Phone: +1 (555) 010-2048</li>
-                <li>Location: Global outreach, community-led</li>
-              </ul>
-              <div className="mt-8">
-                <Button href="/" variant="primary" className="bg-white text-slate-900 hover:bg-slate-100">
-                  Back Home
-                </Button>
-              </div>
-            </div>
-          </div>
+          <div className="mt-10"><SubmissionForm /></div>
         </section>
       </main>
       <Footer />

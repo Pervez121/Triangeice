@@ -144,3 +144,20 @@ model Post {
 
   @@map("posts")
 }
+
+enum SubmissionKind {
+  CONTACT
+  VOLUNTEER
+}
+
+model Submission {
+  id        String         @id @default(cuid())
+  kind      SubmissionKind
+  name      String
+  email     String
+  message   String
+  createdAt DateTime       @default(now())
+
+  @@index([kind, createdAt])
+  @@map("submissions")
+}

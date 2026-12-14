@@ -1,32 +1,10 @@
-"use client";
-
 import Image from "next/image";
 import Hero from "@/src/components/Hero";
 import Navbar from "@/src/components/Navbar";
 import Footer from "@/src/components/Footer";
 import SectionTitle from "@/src/components/SectionTitle";
-import ImpactCard from "@/src/components/ImpactCard";
 import ProjectCard from "@/src/components/ProjectCard";
 import Button from "@/src/components/Button";
-import AnimatedCounter from "@/src/components/AnimatedCounter";
-
-const impactCards = [
-  {
-    metric: "12k+",
-    title: "Community members reached",
-    description: "We connect local people with practical climate knowledge and support.",
-  },
-  {
-    metric: "35",
-    title: "Volunteer-led initiatives",
-    description: "Local volunteers help drive awareness, resilience, and outreach.",
-  },
-  {
-    metric: "8",
-    title: "Mountain regions engaged",
-    description: "Our network spans vulnerable glacial regions and climate-sensitive communities.",
-  },
-];
 
 const projectCards = [
   {
@@ -133,25 +111,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-6 py-20 sm:px-8 lg:px-12">
-          <div>
-            <SectionTitle
-              eyebrow="Our Impact"
-              title="Progress rooted in community action"
-              description="Every project reflects our belief that lasting change begins with informed and engaged people."
-            />
-          </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            <AnimatedCounter value={12000} label="Community members reached" suffix="+" />
-            <AnimatedCounter value={35} label="Volunteer-led initiatives" />
-            <AnimatedCounter value={8} label="Mountain regions engaged" />
-          </div>
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {impactCards.map((card) => (
-              <ImpactCard key={card.title} {...card} />
-            ))}
-          </div>
-        </section>
+
 
         <section className="bg-white py-20">
           <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
@@ -244,7 +204,7 @@ export default function HomePage() {
             <div className="flex flex-col gap-8 rounded-md border border-white/10 bg-white/10 p-8 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-2xl">
                 <p className="text-sm font-semibold uppercase tracking-[0.25em] text-sky-200">Join the movement</p>
-                <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">Volunteer, donate, or partner with us</h2>
+                <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">Volunteer or partner with us</h2>
                 <p className="mt-4 text-lg leading-8 text-slate-200">
                   Your time and support can help build a stronger, more resilient future for glacier regions and the communities that depend on them.
                 </p>
@@ -253,8 +213,8 @@ export default function HomePage() {
                 <Button href="/volunteer" variant="primary" className="bg-white text-sky-900 hover:bg-sky-100">
                   Become a Volunteer
                 </Button>
-                <Button href="/donate" variant="secondary" className="border-white/40 bg-white/10 text-white hover:bg-white/20">
-                  Donate Now
+                <Button href="/contact" variant="secondary" className="border-white/40 bg-white/10 text-white hover:bg-white/20">
+                  Contact Us
                 </Button>
               </div>
             </div>
