@@ -4,7 +4,7 @@ export default function Footer() {
   return (
     <footer>
       <div className="wrap bar">
-        <Logo />
+        <Logo light />
         <span>Technology for a Changing Planet.</span>
         <Link href="/data-insights">Data & Insights</Link>
         <Link href="/contact">Contact ↗</Link>

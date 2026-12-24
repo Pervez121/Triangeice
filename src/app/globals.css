@@ -34,10 +34,15 @@ figcaption {
   min-height: 82px;
 }
 .brand {
-  font-size: 21px;
-  letter-spacing: -0.8px;
-  font-weight: 750;
-  gap: 6px;
+  width: min(100%, clamp(226px, 22vw, 266px));
+  flex-shrink: 0;
+}
+.brand img {
+  width: 100%;
+  height: auto;
+}
+footer .brand {
+  max-width: 238px;
 }
 nav,
 footer {
@@ -391,7 +396,17 @@ footer .bar {
     font-size: 14px;
   }
   .brand {
-    font-size: 18px;
+    width: min(100%, clamp(174px, 52vw, 226px));
+  }
+  header .bar {
+    min-height: 70px;
+  }
+  header .brand {
+    max-width: calc(100% - 80px);
+  }
+  footer .bar {
+    align-items: flex-start;
+    flex-direction: column;
   }
   .btn {
     font-size: 14px;

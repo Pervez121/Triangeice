@@ -1,13 +1,17 @@
+import Image from "next/image";
 import Link from "next/link";
 import { brand, pages } from "@/src/lib/site";
-export function Logo() {
+export function Logo({ light = false }: { light?: boolean }) {
   return (
     <Link className="brand" href="/">
-      <svg aria-hidden viewBox="0 0 48 48" width="40">
-        <path d="M2 39L23 4l7 12-5 9-2-5-11 19Z" fill="#127ace" />
-        <path d="M17 39l16-21 13 21Z" fill="#19ae9b" />
-      </svg>
-      {brand}
+      <Image
+        src={light ? "/triangeice-tech-light.png" : "/triangeice-tech.png"}
+        alt={brand}
+        width={810}
+        height={138}
+        loading="eager"
+        unoptimized
+      />
     </Link>
   );
 }

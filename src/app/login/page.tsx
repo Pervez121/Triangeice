@@ -1,5 +1,6 @@
 "use client";
 
+import { Logo } from "@/src/components/Navbar";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
@@ -46,9 +47,7 @@ export default function LoginPage() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-slate-950 px-6 py-16 text-slate-100">
       <div className="w-full max-w-md rounded-md border border-white/10 bg-slate-900 p-8">
-        <p className="text-sm uppercase tracking-[0.3em] text-sky-300">
-          TriangeIce Tech
-        </p>
+        <Logo light />
         <h1 className="mt-3 text-3xl font-semibold">Secure admin access</h1>
         <p className="mt-3 text-slate-400">
           Sign in to access the publishing dashboard.
