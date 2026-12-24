@@ -1,9 +1,3 @@
 @AGENTS.md
-## Project Name
 
-- The project name is TriangeIce.
-- Always spell it exactly as TriangeIce.
-- Never change, shorten, or misspell it as "Triangleico", "Triangle Ice", "TriangleICE", or any other variation.
-- Before generating or editing content, verify that the project name is spelled Triangeice.
-
-
+Use TriangeIce Tech exactly. Describe an independent early-stage climate technology initiative. Distinguish proposals and experiments from verified findings.

@@ -8,6 +8,7 @@ datasource db {
 }
 
 enum Role {
+  DISABLED
   SUPER_ADMIN
   CONTENT_EDITOR
   TEAM_MANAGER
@@ -27,32 +28,32 @@ model User {
   name      String
   email     String   @unique
   password  String
-  role      Role     @default(VOLUNTEER)
+  role      Role     @default(DISABLED)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   profile        Profile?
-  teamMember     TeamMember?
-  volunteer      Volunteer?
+  teamMember     TeamMember? @ignore
+  volunteer      Volunteer?  @ignore
   sessions       Session[]
-  awardedBadges  UserBadge[] @relation("AwardedBadges")
-  assignedBadges UserBadge[] @relation("AssignedBadges")
+  awardedBadges  UserBadge[] @relation("AwardedBadges") @ignore
+  assignedBadges UserBadge[] @relation("AssignedBadges") @ignore
 
   @@map("users")
 }
 
 model Profile {
-  id         String   @id @default(cuid())
-  userId     String   @unique
-  bio        String?
-  image      String?
-  location   String?
-  linkedin   String?
-  twitter    String?
-  instagram  String?
-  website    String?
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  bio       String?
+  image     String?
+  location  String?
+  linkedin  String?
+  twitter   String?
+  instagram String?
+  website   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -60,36 +61,38 @@ model Profile {
 }
 
 model TeamMember {
-  id           String   @id @default(cuid())
-  userId       String   @unique
-  position     String
-  department   String
-  bio          String?
-  location     String?
-  isActive     Boolean  @default(true)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  id         String   @id @default(cuid())
+  userId     String   @unique
+  position   String
+  department String
+  bio        String?
+  location   String?
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("team_members")
+  @@ignore
 }
 
 model Volunteer {
-  id                  String   @id @default(cuid())
-  userId              String   @unique
-  skills              String[]
-  interests           String[]
-  joinedAt            DateTime @default(now())
-  contributionHistory String?
+  id                   String   @id @default(cuid())
+  userId               String   @unique
+  skills               String[]
+  interests            String[]
+  joinedAt             DateTime @default(now())
+  contributionHistory  String?
   projectsParticipated String[]
-  isPublic            Boolean  @default(true)
-  createdAt           DateTime @default(now())
-  updatedAt           DateTime @updatedAt
+  isPublic             Boolean  @default(true)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("volunteers")
+  @@ignore
 }
 
 model Badge {
@@ -104,21 +107,23 @@ model Badge {
   awardedTo UserBadge[]
 
   @@map("badges")
+  @@ignore
 }
 
 model UserBadge {
-  id          String   @id @default(cuid())
-  userId      String
-  badgeId     String
-  assignedBy  String
-  awardedAt   DateTime @default(now())
+  id         String   @id @default(cuid())
+  userId     String
+  badgeId    String
+  assignedBy String
+  awardedAt  DateTime @default(now())
 
-  user     User @relation("AwardedBadges", fields: [userId], references: [id], onDelete: Cascade)
-  badge    Badge @relation(fields: [badgeId], references: [id], onDelete: Cascade)
-  admin    User @relation("AssignedBadges", fields: [assignedBy], references: [id], onDelete: Cascade)
+  user  User  @relation("AwardedBadges", fields: [userId], references: [id], onDelete: Cascade)
+  badge Badge @relation(fields: [badgeId], references: [id], onDelete: Cascade)
+  admin User  @relation("AssignedBadges", fields: [assignedBy], references: [id], onDelete: Cascade)
 
   @@unique([userId, badgeId])
   @@map("user_badges")
+  @@ignore
 }
 
 model Session {
@@ -143,15 +148,18 @@ model Post {
   updatedAt DateTime @updatedAt
 
   @@map("posts")
+  @@ignore
 }
 
 enum SubmissionKind {
+  COLLABORATION
   CONTACT
   VOLUNTEER
 }
 
 model Submission {
   id        String         @id @default(cuid())
+  handled   Boolean        @default(false)
   kind      SubmissionKind
   name      String
   email     String
@@ -160,4 +168,28 @@ model Submission {
 
   @@index([kind, createdAt])
   @@map("submissions")
+}
+
+enum Section {
+  PROJECT
+  INSIGHT
+  DATASET
+  CONTRIBUTOR
+  FOCUS
+  MEDIA
+  SETTINGS
+}
+
+model Entry {
+  section   Section
+  slug      String
+  title     String
+  summary   String
+  fields    Json
+  published Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+
+  @@id([section, slug])
+  @@index([section, published])
+  @@map("entries")
 }

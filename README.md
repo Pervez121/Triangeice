@@ -1,36 +1,24 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TriangeIce Tech
 
-## Getting Started
+Technology for a Changing Planet.
 
-First, run the development server:
+A Next.js App Router site for an early-stage climate technology initiative. Public routes share src/app/(public)/layout.tsx. The catalog in src/lib/catalog.ts holds project proposals, focus pages, a GIS tutorial and a dataset. PostgreSQL overrides these defaults by section and slug. Unpublishing a record hides it, including a built-in record. Changing the title preserves the URL.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Development
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. Use Node 24 and run npm ci and npx prisma generate.
+2. With no DATABASE_URL, npm run dev serves the initial catalog. For submissions and editing, put DATABASE_URL in an untracked .env file and use the migration procedure below.
+3. Run npm run lint and npm run build, then npm start. Set SITE_URL to the actual origin before building a public release. Unconfigured previews discourage search indexing.
+4. Use /login with an authorized account. Content editors manage projects, insights, datasets, contributors, focus areas and linked media. Super admins also handle inquiries, website settings and access changes. Changes to permissions revoke existing sessions. Media uses HTTPS references. No files are uploaded. Messages stay in the database without email delivery.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Database release checklist
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Use an empty development database for local testing. Run npx prisma migrate deploy. The first migration is unchanged. The second adds the entries table, a handled flag and enum values. The third sets new users to disabled. These migrations contain no data deletion.
+- Before changing an existing instance, create a protected pg_dump -Fc backup and rehearse restoring it to a separate database. Check npx prisma migrate status. If tables already exist without matching Prisma history, compare and baseline the existing schema first. Never reset a populated database. Rehearse upgrades against the restored copy before applying to a live instance.
+- Legacy tables and enum values remain for compatibility. Only super admins and content editors can sign in. Review access, rotate old bootstrap passwords and revoke old sessions before release. No production data was backed up or altered during development.
+- For an empty database, run node --env-file=.env scripts/create-admin.mjs with ADMIN_EMAIL and ADMIN_PASSWORD supplied privately to that process. The script creates a new account only. Do not commit credentials. Remove those variables after use.
+- Before public intake configure login and submission rate limits at the host, a retention policy, backups, an inbox owner and a verified public origin.
 
-## Learn More
+## Media
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Karakoram scenes from NASA EOSDIS GIBS MODIS_Terra_CorrectedReflectance_TrueColor, 15 and 16 October 2024. EPSG 4326 bounds 73,35,76,37. JPEG coordinates describe the displayed extent. The scenes cannot measure glacier change or predict hazards. See https://worldview.earthdata.nasa.gov/ . The decorative mountain photograph comes from the previous site's Unsplash image at https://images.unsplash.com/photo-1464822759023-fed622ff2c3b . It is not identified as a specific study site.

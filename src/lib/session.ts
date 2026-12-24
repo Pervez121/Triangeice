@@ -1,6 +1,5 @@
 import { cookies } from "next/headers";
 import { prisma } from "@/src/lib/prisma";
-import { roles, type Role } from "@/src/lib/roles";
 
 export const SESSION_COOKIE = "triangeice-session";
 
@@ -14,7 +13,7 @@ export async function getCurrentUser() {
 
   const session = await prisma.session.findUnique({
     where: { token },
-    include: { user: true },
+    include: { user: { select: { id: true, name: true, role: true } } },
   });
 
   if (!session || session.expiresAt < new Date()) {
@@ -27,16 +26,4 @@ export async function getCurrentUser() {
 export async function getCurrentRole() {
   const user = await getCurrentUser();
   return user?.role ?? null;
-}
-
-export async function requireDashboardAccess() {
-  const role = await getCurrentRole();
-  const allowedRoles: Role[] = [roles.SUPER_ADMIN, roles.CONTENT_EDITOR, roles.TEAM_MANAGER, roles.VOLUNTEER_MANAGER];
-
-  return role !== null && role !== undefined && allowedRoles.includes(role as Role);
-}
-
-export async function clearSessionCookie() {
-  const cookieStore = await cookies();
-  cookieStore.delete(SESSION_COOKIE);
 }

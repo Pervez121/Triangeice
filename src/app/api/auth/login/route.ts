@@ -2,16 +2,20 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { prisma } from "@/src/lib/prisma";
 import { createSessionToken, verifyPassword } from "@/src/lib/auth";
-import { roles, type Role } from "@/src/lib/roles";
+import { canAccessDashboard } from "@/src/lib/roles";
 import { SESSION_COOKIE } from "@/src/lib/session";
 
 export async function POST(request: Request) {
-  const body = await request.json();
-  const email = body?.email?.toString().trim().toLowerCase();
-  const password = body?.password?.toString();
+  const body = await request.json().catch(() => null);
+  const email =
+    typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
+  const password = typeof body?.password === "string" ? body.password : "";
 
-  if (!email || !password) {
-    return NextResponse.json({ error: "Email and password are required." }, { status: 400 });
+  if (!email || email.length > 254 || !password || password.length > 1024) {
+    return NextResponse.json(
+      { error: "Email and password are required." },
+      { status: 400 },
+    );
   }
 
   const user = await prisma.user.findUnique({
@@ -19,17 +23,25 @@ export async function POST(request: Request) {
   });
 
   if (!user) {
-    return NextResponse.json({ error: "Invalid credentials." }, { status: 401 });
+    return NextResponse.json(
+      { error: "Invalid credentials." },
+      { status: 401 },
+    );
   }
 
   const isValid = await verifyPassword(password, user.password);
   if (!isValid) {
-    return NextResponse.json({ error: "Invalid credentials." }, { status: 401 });
+    return NextResponse.json(
+      { error: "Invalid credentials." },
+      { status: 401 },
+    );
   }
 
-  const allowedRoles: Role[] = [roles.SUPER_ADMIN, roles.CONTENT_EDITOR, roles.TEAM_MANAGER, roles.VOLUNTEER_MANAGER];
-  if (!allowedRoles.includes(user.role as Role)) {
-    return NextResponse.json({ error: "You do not have access to the dashboard." }, { status: 403 });
+  if (!canAccessDashboard(user.role)) {
+    return NextResponse.json(
+      { error: "You do not have access to the dashboard." },
+      { status: 403 },
+    );
   }
 
   const token = createSessionToken();
