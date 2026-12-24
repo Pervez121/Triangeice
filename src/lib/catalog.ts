@@ -238,6 +238,7 @@ export const catalog = cache(async () => {
   const items = new Map(initial.map((i) => [url(i), i]));
   if (process.env.DATABASE_URL) {
     for (const row of await prisma.entry.findMany({
+      where: { OR: [{ section: { not: "SETTINGS" } }, { slug: "site" }] },
       orderBy: { updatedAt: "desc" },
     })) {
       const item = { ...row, fields: row.fields as Item["fields"] };

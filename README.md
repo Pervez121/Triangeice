@@ -4,12 +4,14 @@ Technology for a Changing Planet.
 
 A Next.js App Router site for an early-stage climate technology initiative. Public routes share src/app/(public)/layout.tsx. The catalog in src/lib/catalog.ts holds project proposals, focus pages, a GIS tutorial and a dataset. PostgreSQL overrides these defaults by section and slug. Unpublishing a record hides it, including a built-in record. Changing the title preserves the URL.
 
+See [Website handbook](./SITE-ADMIN.md) for dashboard editing, branding, image limits and recovery.
+
 ## Development
 
 1. Use Node 24 and run npm ci and npx prisma generate.
 2. With no DATABASE_URL, npm run dev serves the initial catalog. For submissions and editing, put DATABASE_URL in an untracked .env file and use the migration procedure below.
 3. Run npm run lint and npm run build, then npm start. Set SITE_URL to the actual origin before building a public release. Unconfigured previews discourage search indexing.
-4. Use /login with an authorized account. Content editors manage projects, insights, datasets, contributors, focus areas and linked media. Super admins also handle inquiries, website settings and access changes. Changes to permissions revoke existing sessions. Media uses HTTPS references. No files are uploaded. Messages stay in the database without email delivery.
+4. Use /login with an authorized account. Content editors manage projects, insights, datasets, contributors, focus areas and linked media. Super admins also handle inquiries, website settings and access changes. Changes to permissions revoke existing sessions. Media entries use HTTPS references. Appearance uploads are processed and stored in PostgreSQL. Messages stay in the database without email delivery.
 
 ## Database release checklist
 
@@ -22,3 +24,5 @@ A Next.js App Router site for an early-stage climate technology initiative. Publ
 ## Media
 
 Karakoram scenes from NASA EOSDIS GIBS MODIS_Terra_CorrectedReflectance_TrueColor, 15 and 16 October 2024. EPSG 4326 bounds 73,35,76,37. JPEG coordinates describe the displayed extent. The scenes cannot measure glacier change or predict hazards. See https://worldview.earthdata.nasa.gov/ . The decorative mountain photograph comes from the previous site's Unsplash image at https://images.unsplash.com/photo-1464822759023-fed622ff2c3b . It is not identified as a specific study site.
+
+The default homepage banner uses [Passu Glacier view](https://commons.wikimedia.org/wiki/File:Passu_Glacier_view.jpg) by Fbandhani. The original photograph and its responsive cropped, shaded presentation with decorative contours are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Coordinates indicate the approximate glacier location, not the camera position.

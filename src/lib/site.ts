@@ -9,17 +9,22 @@ export const pages = {
   collaborate: "Collaborate",
   contact: "Contact",
 };
-export function meta(title: string, description: string, path: string) {
+export function meta(
+  title: string,
+  description: string,
+  path: string,
+  name = brand,
+) {
   return {
     title,
     description,
     alternates: { canonical: path },
     openGraph: {
-      title: title + " | " + brand,
+      title: title + " | " + name,
       description,
       url: path,
       images: ["/ridge.jpg"],
-      siteName: brand,
+      siteName: name,
     },
   };
 }

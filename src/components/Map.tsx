@@ -2,7 +2,13 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-export default function MapView() {
+export default function MapView({
+  heading,
+  introduction,
+}: {
+  heading: string;
+  introduction: string;
+}) {
   const [split, setSplit] = useState(50);
   const [point, setPoint] = useState([50, 50]);
   const [scenes, setScenes] = useState<Record<number, ImageData>>({});
@@ -21,12 +27,8 @@ export default function MapView() {
       <div className="wrap comparison">
         <div>
           <div className="eyebrow">Interactive map / 01</div>
-          <h2>Karakoram from orbit</h2>
-          <p>
-            Move the divider to compare two Terra MODIS scenes. Select a point
-            to read approximate coordinates. Cloud cover, viewing angle and
-            image seams can change how snow appears.
-          </p>
+          <h2>{heading}</h2>
+          <p>{introduction}</p>
           <p>
             Visual comparison only. These scenes cannot establish a glacier
             trend or hazard level.

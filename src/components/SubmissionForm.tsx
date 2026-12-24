@@ -5,8 +5,12 @@ import { submit } from "@/src/app/submit";
 
 export default function SubmissionForm({
   collaborate = false,
+  prompt,
+  button,
 }: {
   collaborate?: boolean;
+  prompt: string;
+  button: string;
 }) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
@@ -71,9 +75,7 @@ export default function SubmissionForm({
         />
       </label>
       <label className="block font-medium">
-        {collaborate
-          ? "What would you like to build together? Describe your idea, data or expertise."
-          : "How can we help?"}
+        {prompt}
         <textarea
           className={input}
           name="message"
@@ -97,11 +99,7 @@ export default function SubmissionForm({
         disabled={pending}
         className="rounded-md bg-sky-900 px-5 py-3 font-medium text-white disabled:opacity-60"
       >
-        {pending
-          ? "Sending…"
-          : collaborate
-            ? "Submit proposal"
-            : "Send message"}
+        {pending ? "Sending…" : button}
       </button>
     </form>
   );

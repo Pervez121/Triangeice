@@ -53,7 +53,8 @@ export async function save(f: FormData) {
       data: { handled: get("handled") === "yes" },
     });
   } else {
-    if (!Object.hasOwn(sections, tab)) redirect("/dashboard");
+    if (tab === "SETTINGS" || !Object.hasOwn(sections, tab))
+      redirect("/dashboard");
     const section = tab as Section;
     const slug = get("slug"),
       title = get("title"),
@@ -73,8 +74,7 @@ export async function save(f: FormData) {
       title.length > 160 ||
       !summary ||
       summary.length > 2000 ||
-      (id && id !== slug) ||
-      (section === "SETTINGS" && slug !== "site")
+      (id && id !== slug)
     )
       return invalid();
     const fields: Record<string, string> = {};
@@ -103,7 +103,7 @@ export async function save(f: FormData) {
       title,
       summary,
       fields,
-      published: get("published") === "on" || section === "SETTINGS",
+      published: get("published") === "on",
     };
     if (
       !id &&

@@ -1,3 +1,6 @@
+import { preferences } from "@/src/lib/preferences";
+import Customizer from "./Customizer";
+import { panels } from "@/src/lib/customize";
 import Link from "next/link";
 import { staff, logout, save } from "./actions";
 import {
@@ -106,17 +109,26 @@ export default async function Dashboard({
     params = await searchParams;
   const tabs: Record<string, string> = { ...sections };
   if (admin) {
+    tabs.PAGES = "Pages";
+    tabs.APPEARANCE = "Appearance";
     tabs.INBOX = "Inquiries";
     tabs.USERS = "Permissions";
   } else delete tabs.SETTINGS;
   const tab = Object.hasOwn(tabs, params.tab) ? params.tab : "PROJECT";
+  const groups = panels[tab];
+  const panel =
+    groups && Object.hasOwn(groups, params.panel)
+      ? params.panel
+      : groups
+        ? Object.keys(groups)[0]
+        : "";
   const rows = (await catalog()).filter((i) => i.section === tab);
   const edit = rows.find((i) => i.slug === params.edit);
   return (
     <>
       <header>
         <div className="wrap bar">
-          <Logo />
+          <Logo config={await preferences()} />
           <span>{user.name}</span>
           <form action={logout}>
             <button>Sign out</button>
@@ -125,6 +137,7 @@ export default async function Dashboard({
       </header>
       <main className="wrap admin">
         <aside>
+          <small>Site management</small>
           {Object.entries(tabs).map(([k, v]) => (
             <Link
               key={k}
@@ -143,7 +156,32 @@ export default async function Dashboard({
               Check the slug is unique and use valid dates and HTTPS links.
             </p>
           )}
-          {tab === "USERS" ? (
+          {groups ? (
+            <>
+              <div className="paneltabs">
+                {Object.keys(groups).map((name) => (
+                  <Link
+                    key={name}
+                    aria-current={panel === name ? "page" : undefined}
+                    href={
+                      "/dashboard?tab=" +
+                      tab +
+                      "&panel=" +
+                      encodeURIComponent(name)
+                    }
+                  >
+                    {name}
+                  </Link>
+                ))}
+              </div>
+              <Customizer
+                key={tab + panel}
+                values={await preferences()}
+                tab={tab}
+                panel={panel}
+              />
+            </>
+          ) : tab === "USERS" ? (
             (
               await prisma.user.findMany({
                 select: { id: true, name: true, email: true, role: true },

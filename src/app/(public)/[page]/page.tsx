@@ -1,57 +1,45 @@
+import { preferences } from "@/src/lib/preferences";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { meta, pages } from "@/src/lib/site";
-import { list, settings } from "@/src/lib/catalog";
+import { list } from "@/src/lib/catalog";
 import Cards from "@/src/components/ProjectCard";
 import SubmissionForm from "@/src/components/SubmissionForm";
 import MapView from "@/src/components/Map";
-const descriptions = {
-  about:
-    "An independent initiative exploring climate resilience through Earth observation, software and spatial analysis.",
-  projects:
-    "Explore project proposals, methods and open questions. Each project carries its current development status.",
-  "focus-areas":
-    "Six connected areas of climate technology, from sensing change to building software.",
-  "data-insights":
-    "Technical notes, source datasets and interactive views. Follow the methods and examine their limits.",
-  contact:
-    "Send a question about the work, flag a data issue or suggest a correction.",
-  collaborate:
-    "Propose a dataset, a software contribution or a technical review. Tell us the question you want to investigate and what you could bring.",
-};
 type Props = { params: Promise<{ page: string }> };
 async function info({ params }: Props) {
   const { page } = await params;
-  if (!Object.hasOwn(descriptions, page)) notFound();
-  const key = page as keyof typeof descriptions;
-  return { key, title: pages[key], summary: descriptions[key] };
+  if (!Object.hasOwn(pages, page)) notFound();
+  const key = page as keyof typeof pages;
+  const v = await preferences();
+  return {
+    key,
+    title: v[pages[key] + " title"],
+    summary: v[pages[key] + " introduction"],
+    v,
+  };
 }
 export async function generateMetadata(props: Props) {
-  const { key, title, summary } = await info(props);
-  return meta(title, summary, "/" + key);
+  const { key, title, summary, v } = await info(props);
+  return meta(title, summary, "/" + key, v["Site name"]);
 }
 export default async function Page(props: Props) {
-  const { key, title, summary } = await info(props);
+  const { key, title, summary, v } = await info(props);
   const people = key === "about" ? await list("CONTRIBUTOR") : [];
   return (
     <>
       <section className="wrap blocky">
-        <div className="eyebrow">TriangeIce Tech</div>
+        <div className="eyebrow">{v["Site name"]}</div>
         <h1>{title}</h1>
         <p className="lead">{summary}</p>
         {key === "projects" && <Cards items={await list("PROJECT")} />}
         {key === "focus-areas" && <Cards items={await list("FOCUS")} />}
         {key === "about" && (
           <>
-            <h2>{(await settings()).title}</h2>
-            <p>{(await settings()).summary}</p>
-            <h2>How we work</h2>
-            <p>
-              We start with a question, identify the observations it requires
-              and document the assumptions behind each map. Proposals stay
-              labelled until work starts. Experimental tools need independent
-              validation before any operational use.
-            </p>
+            <h2>{v.Tagline}</h2>
+            <p>{v["About text"]}</p>
+            <h2>{v["Method heading"]}</h2>
+            <p>{v["Method text"]}</p>
             {people.length > 0 && (
               <>
                 <h2>Contributors</h2>
@@ -70,10 +58,19 @@ export default async function Page(props: Props) {
           </>
         )}
         {(key === "contact" || key === "collaborate") && (
-          <SubmissionForm collaborate={key === "collaborate"} />
+          <SubmissionForm
+            prompt={v[pages[key] + " prompt"]}
+            button={v[pages[key] + " button"]}
+            collaborate={key === "collaborate"}
+          />
         )}
       </section>
-      {key === "data-insights" && <MapView />}
+      {key === "data-insights" && (
+        <MapView
+          heading={v["Map heading"]}
+          introduction={v["Map introduction"]}
+        />
+      )}
     </>
   );
 }

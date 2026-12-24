@@ -1,12 +1,19 @@
+import type { Values } from "@/src/lib/customize";
 import Image from "next/image";
 import Link from "next/link";
-import { brand, pages } from "@/src/lib/site";
-export function Logo({ light = false }: { light?: boolean }) {
+import { pages } from "@/src/lib/site";
+export function Logo({
+  light = false,
+  config,
+}: {
+  light?: boolean;
+  config: Values;
+}) {
   return (
     <Link className="brand" href="/">
       <Image
-        src={light ? "/triangeice-tech-light.png" : "/triangeice-tech.png"}
-        alt={brand}
+        src={light ? config["Light logo"] : config.Logo}
+        alt={config["Site name"]}
         width={810}
         height={138}
         loading="eager"
@@ -15,10 +22,10 @@ export function Logo({ light = false }: { light?: boolean }) {
     </Link>
   );
 }
-export default function Navbar() {
+export default function Navbar({ config }: { config: Values }) {
   const links = Object.entries(pages).map(([path, title]) => (
     <Link key={path} href={"/" + path}>
-      {title}
+      {config[title + " label"]}
     </Link>
   ));
   return (
@@ -27,7 +34,7 @@ export default function Navbar() {
         <a className="skip" href="#content">
           Skip to content
         </a>
-        <Logo />
+        <Logo config={config} />
         <nav>{links}</nav>
         <details>
           <summary>Menu</summary>
